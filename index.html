@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Премия NERVOUSSYSTEM</title>
+<meta name="claude:search" content="Сайт голосования премии NERVOUSSYSTEM в стиле червяков и земли. 15 номинаций (две от сообщества), предложка кандидатур, номинанты с и картинками, голосование и проценты, которые открываются кнопкой или по таймеру.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--soil:#24150c;--clod:#43291a;--clay:#6d452b;--worm:#e8868c;--bone:#f6e6c9;--moss:#a9c653;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--bone);font:16px/1.45 Rubik,system-ui,sans-serif;background-color:var(--soil);background-image:radial-gradient(#6d452b66 2px,transparent 3px),radial-gradient(#0006 4px,transparent 5px);background-size:47px 53px,89px 71px}
+header{text-align:center;padding:28px 16px 20px;border-top:12px solid var(--moss);border-bottom:6px solid var(--clay);background:var(--clod);border-radius:0 0 50% 50%/0 0 28px 28px}
+h1{font:clamp(30px,8vw,76px)/1.05 "Rubik Dirt",Impact,sans-serif;margin:0;color:var(--worm);overflow-wrap:anywhere}
+.worm{width:220px;max-width:70%;height:40px;animation:w 2.4s ease-in-out infinite alternate}
+@keyframes w{to{transform:translateX(18px) scaleX(.93)}}
+@media(prefers-reduced-motion:reduce){.worm{animation:none}}
+main{max-width:600px;margin:auto;padding:20px 16px 40px}
+nav{display:flex;gap:8px;align-items:center;max-width:900px;margin:10px auto}
+#folders{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding:14px 4px 8px;scroll-behavior:smooth}
+.folder{position:relative;flex:0 0 120px;height:64px;padding:4px 8px;background:var(--clay);border-radius:4px 12px 12px 12px;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.folder::before{content:"";position:absolute;left:-2px;top:-12px;width:46px;height:12px;background:var(--clay);border-radius:10px 10px 0 0}
+.folder span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.folder[aria-current=true],.folder[aria-current=true]::before{background:var(--worm);border-color:var(--worm);color:var(--soil);font-weight:600}
+section{background:var(--clod);border:4px solid var(--clay);border-radius:26px 14px 30px 16px;padding:14px}
+h2{font:24px/1.2 "Rubik Dirt",Impact,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit;border-radius:14px;border:2px solid var(--clay);background:var(--soil);padding:7px 12px}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--moss)}
+.main{background:var(--worm);border-color:var(--worm);color:var(--soil);font-weight:600}
+.nom{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:8px}
+.nom[aria-pressed=true]{border-color:var(--moss);background:#3b4218}
+.nom img,.pic{width:56px;height:56px;object-fit:cover;border-radius:50%;flex:none;background:var(--clay);display:grid;place-items:center;font-size:26px}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+.bar{height:12px;border-radius:9px;background:#0006;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:repeating-linear-gradient(90deg,var(--worm) 0 9px,#c9656f 9px 12px)}
+#admin{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+#status{margin:8px 0 0}
+dialog{background:var(--clod);color:var(--bone);border:4px solid var(--worm);border-radius:22px;width:min(520px,94vw)}
+dialog::backdrop{background:#000b}
+.row{border-top:2px dashed var(--clay);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input[type=file]{width:100%;font-size:13px}
+.row input[type=text],#title{flex:1;min-width:0}#title{width:100%}
+[hidden]{display:none!important}
+body{background-color:#160c07;background-image:radial-gradient(#e8868c22 2px,transparent 3px),linear-gradient(#2e1a0e,#160c07 60%,#0c0604);background-size:41px 47px,100% 100%;background-attachment:fixed;min-height:100vh}
+header{background:linear-gradient(#5a3822,#43291a 45%,#2e1a0e);border-top:0;border-bottom:4px solid var(--worm);border-radius:0 0 36px 36px;box-shadow:0 14px 30px #0009;padding-top:40px;position:relative}
+header::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:linear-gradient(135deg,var(--moss) 50%,transparent 50%) 0 0/18px 22px,linear-gradient(225deg,var(--moss) 50%,transparent 50%) 0 0/18px 22px}
+h1{color:var(--bone);text-shadow:0 4px 0 var(--worm),0 9px 0 #0008}
+section{background:linear-gradient(160deg,#53331f,#321d10);border:2px solid #e8868c88;border-radius:28px;padding:20px;box-shadow:0 18px 40px #000a}
+h2{text-align:center;color:var(--worm);font-size:30px}
+button{border-radius:99px;transition:transform .15s,border-color .15s}
+button:not(:disabled):hover{transform:translateY(-2px);border-color:var(--worm)}
+.folder{border-radius:4px 14px 14px 14px}
+.nom{border-radius:22px;padding:10px}
+#admin{background:#0006;border:2px dashed var(--moss);border-radius:22px;padding:12px;max-width:640px;margin:12px auto}
+#admin b{width:100%}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:gone .1s 2.8s forwards}
+#intro i{position:absolute;left:0;right:0;height:51%;background:radial-gradient(#6d452b 3px,transparent 4px) 0 0/37px 43px,#2e1a0e;animation:up .8s 2s ease-in forwards}
+#intro i:first-child{top:0;border-bottom:6px solid var(--worm)}
+#intro i:last-of-type{bottom:0;border-top:6px solid var(--worm);animation-name:down}
+#intro div{position:relative;text-align:center;animation:pop .7s ease-out both,gone .4s 1.8s forwards}
+#intro b{display:block;font:clamp(28px,9vw,72px)/1.1 "Rubik Dirt",Impact,sans-serif}
+#intro span{display:inline-block;font-size:64px;animation:crawl 1.8s ease-in-out both}
+@keyframes up{to{transform:translateY(-105%)}}
+@keyframes down{to{transform:translateY(105%)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.folder{animation:pop .5s 2.7s backwards}
+.folder:nth-child(2n){animation-delay:2.85s}
+.folder:nth-child(3n){animation-delay:3s}
+@media(prefers-reduced-motion:reduce){.folder{animation:none}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+@keyframes crawl{from{transform:translateX(-60vw)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+header{display:flex;flex-direction:column;align-items:center}
+main{overflow-x:clip}
+.nom.chosen{flex-direction:column;text-align:center;border-width:3px}
+.nom.chosen img,.nom.chosen .pic{width:100%;height:auto;aspect-ratio:1;border-radius:18px;font-size:110px}
+.nom.chosen .info{flex:none;width:100%;font-size:20px;font-weight:600}
+header nav{align-self:stretch;width:100%}
+#lock{position:absolute;top:30px;right:14px;width:46px;height:46px;padding:0;font-size:22px;background:var(--soil);border-color:var(--moss)}
+#admin{order:-1;margin:44px auto 12px}
+#stage{width:min(720px,96vw);max-height:94vh;text-align:center;overflow:hidden auto}
+#stage video,#stage img{width:100%;max-height:55vh;object-fit:contain;border-radius:18px}
+#stage h3{font:clamp(26px,7vw,48px)/1.15 "Rubik Dirt",Impact,sans-serif;color:var(--worm);margin:10px 0;overflow-wrap:anywhere}
+.fx{position:fixed;top:-40px;font-size:28px;pointer-events:none}
+#acct{position:absolute;top:30px;right:68px;width:46px;height:46px;padding:0;font-size:22px;overflow:hidden}
+#acct img{width:100%;height:100%;object-fit:cover;display:block}
+#note{position:absolute;top:30px;left:14px;width:46px;height:46px;padding:0;font-size:22px}
+</style>
+</head>
+<body>
+<div id="intro" onclick="this.remove()" aria-hidden="true"><i></i><i></i><div><span>🪱</span><b>NERVOUSSYSTEM</b>Премия выползает наружу</div></div>
+<header>
+<button id="note" aria-label="Музыка" hidden>🎵</button>
+<svg class="worm" viewBox="0 0 220 40" aria-hidden="true"><path d="M12 24q25-28 50 0t50 0t50 0t42-6" fill="none" stroke="#e8868c" stroke-width="16" stroke-linecap="round"/><path d="M12 24q25-28 50 0t50 0t50 0t42-6" fill="none" stroke="#c9656f" stroke-width="16" stroke-dasharray="3 11"/><circle cx="204" cy="16" r="3" fill="#24150c"/></svg>
+<h1>NERVOUSSYSTEM</h1>
+<nav aria-label="Номинации"><button id="prev" aria-label="Предыдущая номинация">‹</button><div id="folders"></div><button id="next" aria-label="Следующая номинация">›</button></nav>
+<p>Премия из самых глубоких слоёв земли. Выбери по одному номинанту в каждой номинации.</p>
+<p id="status">Раскапываем…</p>
+<button id="lock" aria-label="Админ-панель" title="Админ-панель">⚙️</button>
+<button id="suggest">💡 Предложить свою кандидатуру</button>
+<div id="admin" hidden>
+<b>Админ-панель</b>
+<button class="main" id="show">Завершить и показать проценты</button>
+<input type="datetime-local" id="when" aria-label="Время открытия процентов">
+<button id="timer">Поставить таймер</button>
+<button id="hide">Возобновить голосование</button>
+<button id="rename">Изменить открытую номинацию</button>
+<button id="book" aria-expanded="false">📁 Папка с голосами</button>
+<label style="width:100%">Музыка для всех (MP3, до 32 МБ): <input type="file" id="mAll" accept="audio/*"></label>
+<label style="width:100%">MP3 только на этом устройстве: <input type="file" id="mMine" accept="audio/*"></label>
+<button id="mOff">Убрать музыку</button>
+<small id="mMsg" role="status"></small>
+<button id="all" aria-expanded="false">👥 Все номинанты</button>
+<div id="roster" hidden style="width:100%;max-height:60vh;overflow:auto;overflow-wrap:anywhere"></div>
+<button id="create">➕ Создать пустую номинацию</button>
+<button id="restore">Вернуть удалённые номинации</button>
+<button id="exp">⬇ Экспорт</button>
+<button id="imp">⬆ Импорт</button>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+<button id="exit">Выйти</button>
+<button id="accBtn" aria-expanded="false">🛡 Аккаунты и баны</button>
+<div id="accPanel" hidden style="width:100%;max-height:60vh;overflow:auto;overflow-wrap:anywhere"></div>
+<div id="codes" style="width:100%"><strong>Коды номинантов</strong>
+<div class="row"><select id="cdCat" aria-label="Номинация" style="font:inherit;color:inherit;background:var(--soil);max-width:100%"></select>
+<input type="text" id="cdCode" maxlength="32" placeholder="Код" aria-label="Код"><button id="cdGen">Случайный</button><button id="cdAdd">Добавить код</button></div>
+<div id="cdList"></div></div>
+<div id="offers" style="width:100%;max-height:60vh;overflow:auto;overflow-wrap:anywhere"></div>
+<div id="ledger" hidden style="width:100%;text-align:left;max-height:50vh;overflow:auto;overflow-wrap:anywhere"></div>
+</div>
+</header>
+<main id="grid"></main>
+<dialog id="gate">
+<h2>Вход в админку</h2>
+<input type="password" id="code" inputmode="numeric" aria-label="Код" placeholder="Код">
+<p id="gateErr" role="alert"></p>
+<button class="main" id="enter">Войти</button> <button id="back">Отмена</button>
+</dialog>
+<dialog id="stage"><h2 id="stTitle"></h2><div id="stBody"></div><p><button class="main" id="stNext">Дальше</button> <button id="stClose">Закрыть</button></p></dialog>
+<button id="acct" aria-label="Регистрация и вход" title="Регистрация и вход">👤</button>
+<dialog id="auth">
+<h2 id="auTitle">Вход</h2>
+<div id="auForm">
+<div class="row"><input type="text" id="auNick" maxlength="20" placeholder="Ник" autocomplete="username" aria-label="Ник"></div>
+<div class="row"><input type="password" id="auPass" placeholder="Пароль (от 6 символов)" autocomplete="current-password" aria-label="Пароль"></div>
+<div id="auUp" hidden>
+<div class="row"><input type="text" id="auStreamer" maxlength="40" placeholder="У какого стримера ты сидишь?" aria-label="У какого стримера ты сидишь"></div>
+<div class="row"><label>Аватарка: <input type="file" id="auAva" accept="image/*"></label></div>
+<p><small>Для защиты от накруток сайт запоминает IP-адрес при регистрации и входе.</small></p>
+<div class="row"><input type="text" id="auCode" maxlength="32" placeholder="Код номинанта (если есть)" aria-label="Код номинанта"></div>
+</div>
+<p><button class="main" id="auGo">Войти</button> <button id="auSwitch">Нет аккаунта? Зарегистрироваться</button></p>
+</div>
+<div id="auMe" hidden>
+<div class="row"><img id="meAva" class="pic" alt=""><span id="meNick" class="info"></span></div>
+<div class="row"><label>Сменить аватарку: <input type="file" id="meFile" accept="image/*"></label></div>
+<div class="row"><input type="text" id="meCode" maxlength="32" placeholder="Код номинанта" aria-label="Код номинанта"><button id="meCodeGo">Применить код</button></div>
+<p><button id="meOut">Выйти из аккаунта</button></p>
+</div>
+<p id="auMsg" role="alert"></p>
+<button id="auClose">Закрыть</button>
+</dialog>
+<dialog id="offer">
+<h2>Твоя кандидатура</h2>
+<div class="row"><input type="text" id="oName" maxlength="60" placeholder="Имя" aria-label="Имя"></div>
+<div class="row"><textarea id="oDesc" maxlength="300" rows="4" placeholder="Описание" aria-label="Описание" style="width:100%;font:inherit;color:inherit;background:var(--soil);border-radius:14px;padding:8px"></textarea></div>
+<div class="row"><label>Номинация: <select id="oCat" style="font:inherit;color:inherit;background:var(--soil)"></select></label></div>
+<div class="row"><label>Фото профиля: <input type="file" id="oImg" accept="image/*"></label></div>
+<div id="oMedia"><div class="row"><label>Видео (MP4 или WebM): <input type="file" id="oVid" accept="video/mp4,video/webm"></label></div>
+<div class="row"><label>или трек (MP3): <input type="file" id="oMus" accept="audio/*"></label></div></div>
+<p id="oMsg" role="status"></p>
+<button class="main" id="oSend">Отправить</button> <button id="oClose">Закрыть</button>
+</dialog>
+<dialog id="dlg">
+<h2>Настройка номинации</h2>
+<input type="text" id="title" maxlength="80" aria-label="Название премии">
+<div id="rows"></div>
+<p><button id="add">Добавить номинанта</button></p>
+<p id="err" role="alert"></p>
+<button class="main" id="save">Сохранить</button> <button id="cancel">Закрыть</button>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ВСТАВЬ СЮДА данные из Supabase (Project Settings → API). Только anon / publishable ключ!
+const SUPABASE_URL='';
+const SUPABASE_KEY='';
+window.SUPA=SUPABASE_URL;
+if(SUPABASE_URL&&SUPABASE_KEY){
+  const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const session=sb.auth.getSession().then(r=>r.data.session);
+  const g=id=>document.getElementById(id);
+  const must=r=>{if(r.error)throw r.error;return r.data};
+  const subs={};
+  const load=async col=>{const[cb,err]=subs[col];
+    try{const rows=must(await sb.from('docs').select('id,data').eq('col',col));cb({docs:rows.map(r=>({id:r.id,data:()=>r.data}))})}catch(e){err(e)}};
+  const db={
+    doc:path=>{const[col,id]=path.split('/');return{
+      set:async data=>{must(await sb.from('docs').upsert({col,id,data}));if(subs[col])await load(col)},
+      delete:async()=>{must(await sb.from('docs').delete().eq('col',col).eq('id',id));if(subs[col])await load(col)}}},
+    collection:col=>({onSnapshot:(cb,err)=>{subs[col]=[cb,err];
+      sb.channel('c-'+col).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'col=eq.'+col},()=>load(col)).subscribe();load(col)}})
+  };
+  const user={id:async()=>(await session).user.id,canEdit:async()=>must(await sb.rpc('is_admin'))};
+  const assets={upload:async f=>{const path=crypto.randomUUID()+'.'+f.name.split('.').pop().toLowerCase();
+    must(await sb.storage.from('media').upload(path,f,{contentType:f.type}));
+    return{url:sb.storage.from('media').getPublicUrl(path).data.publicUrl}}};
+  let banned=false;
+  window.SB=sb;
+  const pinged=session.then(s=>s?sb.rpc('account_ping').then(r=>{banned=r.data==='banned';
+    if(banned){const p=document.createElement('p');p.textContent='Этот аккаунт заблокирован.';p.setAttribute('role','alert');g('status').after(p)}}).catch(()=>{}):0);
+  window.claude={use:async n=>{const s=await session;await pinged;return s&&!banned?{db,user,assets}[n]:null}};
+
+  // ---- Регистрация по нику и паролю ----
+  let sess=null,me={},signup=false,dirty=false;
+  const hex=s=>[...new TextEncoder().encode(s.toLowerCase())].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const emailOf=nick=>hex(nick)+'@nervoussystem.app';
+  const say=t=>{g('auMsg').textContent=t};
+  async function face(f){
+    const b=await createImageBitmap(f),k=Math.min(b.width,b.height),c=document.createElement('canvas');
+    c.width=c.height=128;c.getContext('2d').drawImage(b,(b.width-k)/2,(b.height-k)/2,k,k,0,0,128,128);
+    return c.toDataURL('image/jpeg',.8);
+  }
+  function paint(){
+    const b=g('acct');b.replaceChildren();
+    if(me.avatar){const i=document.createElement('img');i.src=me.avatar;i.alt='';b.append(i)}else b.textContent='👤';
+    b.title=sess?'Профиль: '+(me.nick||''):'Регистрация и вход';
+  }
+  function view(){
+    g('auForm').hidden=!!sess;g('auMe').hidden=!sess;
+    g('auTitle').textContent=sess?'Профиль':signup?'Регистрация':'Вход';
+    g('auUp').hidden=!signup;
+    g('auGo').textContent=signup?'Зарегистрироваться':'Войти';
+    g('auSwitch').textContent=signup?'Уже есть аккаунт? Войти':'Нет аккаунта? Зарегистрироваться';
+    g('auPass').autocomplete=signup?'new-password':'current-password';
+    if(sess){g('meNick').textContent=me.nick||'';g('meAva').hidden=!me.avatar;if(me.avatar)g('meAva').src=me.avatar}
+    say('');
+  }
+  async function claim(code){
+    const r=await sb.rpc('claim_code',{p_code:code.trim()});
+    if(r.error){
+      const m=r.error.message||'';
+      say(m.includes('bad_code')?'Код не найден или уже использован.':m.includes('full')?'В этой номинации уже нет мест.':m.includes('no_category')?'Эта номинация ещё не готова.':'Не получилось применить код.');
+      return false;
+    }
+    say('Готово! Ты добавлен в номинацию «'+r.data+'».');dirty=true;return true;
+  }
+  session.then(async s=>{
+    sess=s;
+    if(s){const r=await sb.from('docs').select('data').eq('col','profiles').eq('id',s.user.id).maybeSingle();me=r.data?.data||{nick:s.user.user_metadata?.name||''}}
+    paint();
+    if(s&&me.nick){const st=g('status');st.dataset.nick=me.nick}
+  });
+  g('acct').onclick=()=>{view();g('auth').showModal()};
+  g('auClose').onclick=()=>g('auth').close();
+  g('auth').addEventListener('close',()=>{if(dirty)location.reload()});
+  g('auSwitch').onclick=()=>{signup=!signup;view()};
+  g('auGo').onclick=async()=>{
+    const nick=g('auNick').value.trim(),pass=g('auPass').value;
+    if(!/^[A-Za-zА-Яа-яЁё0-9_-]{3,20}$/.test(nick)){say('Ник: от 3 до 20 символов, буквы, цифры, _ и -.');return}
+    if(pass.length<6){say('Пароль: от 6 символов.');return}
+    const streamer=g('auStreamer').value.trim();
+    if(signup&&streamer.length<2){say('Напиши, у какого стримера ты сидишь.');return}
+    g('auGo').disabled=true;say('Подождите…');
+    try{
+      if(!signup){
+        const r=await sb.auth.signInWithPassword({email:emailOf(nick),password:pass});
+        if(r.error){say('Неверный ник или пароль.');return}
+        location.reload();return;
+      }
+      const r=await sb.auth.signUp({email:emailOf(nick),password:pass,options:{data:{name:nick}}});
+      if(r.error){say(/registered|exists/i.test(r.error.message)?'Этот ник занят.':'Не получилось зарегистрироваться: '+r.error.message);return}
+      if(!r.data.session){say('Регистрация пока закрыта: администратору нужно отключить подтверждение почты в Supabase.');return}
+      sess=r.data.session;
+      let avatar='';
+      try{if(g('auAva').files[0])avatar=await face(g('auAva').files[0])}catch(e){}
+      me={nick,avatar};
+      must(await sb.from('docs').upsert({col:'profiles',id:sess.user.id,data:me}));
+      const pr=await sb.rpc('account_ping',{p_nick:nick,p_streamer:streamer});
+      if(pr.data==='banned'){await sb.auth.signOut();say('Этот аккаунт или IP заблокирован.');return}
+      const code=g('auCode').value.trim();
+      if(code){await claim(code)}
+      else say('Аккаунт создан!');
+      dirty=true;paint();view();
+    }catch(e){say('Что-то пошло не так. Попробуй ещё раз.')}
+    finally{g('auGo').disabled=false}
+  };
+  g('meFile').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{me={...me,avatar:await face(f)};must(await sb.from('docs').upsert({col:'profiles',id:sess.user.id,data:me}));paint();view();say('Аватарка обновлена.');dirty=true}
+    catch(x){say('Аватарка не сохранилась. Выбери JPG или PNG.')}
+  };
+  g('meCodeGo').onclick=async()=>{const c=g('meCode').value.trim();if(!c){say('Впиши код.');return}if(await claim(c))g('meCode').value=''};
+  g('meOut').onclick=async()=>{await sb.auth.signOut();location.reload()};
+}
+</script>
+<script>
+const N=40,MAX=8,KEY='nervous-award';
+const $=s=>document.getElementById(s);
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const uid=()=>Math.random().toString(36).slice(2,9);
+let cats={},votes={},cfg={show:false,at:0},db=null,me='local',admin=false,can=true,draft,cur,ready=false;
+const cat=i=>cats['c'+i]||{title:i<13?'Номинация '+(i+1):i<15?'От сообщества '+(i-12):'Новая номинация '+(i-14),noms:[]};
+const open=()=>cfg.show||(cfg.at&&Date.now()>=cfg.at);
+function store(){try{localStorage.setItem(KEY,JSON.stringify({cats,votes,cfg}))}catch(e){status('Браузер не смог сохранить данные. Попробуй картинки поменьше.')}}
+function status(t){$('status').textContent=t}
+async function write(path,data){
+  if(db){await db.doc(path).set(data);return}
+  const[c,id]=path.split('/');
+  if(c==='cats')cats[id]=data;else if(c==='votes')votes[id]=data;else cfg=data;
+  store();render();
+}
+const fail=()=>status('Не получилось сохранить. Проверь доступ и попробуй ещё раз.');
+function render(){
+  $('admin').hidden=!admin;
+  tune();
+  if(ready&&!popped){popped=true;setTimeout(pop,document.getElementById('intro')?2300:0)}
+  syncInbox();
+  roster();
+  syncCodes();
+  if(ready){const now=!!open();if(now&&wasOpen===false)setTimeout(ceremony);wasOpen=now}
+  const shown=open(),all=Object.values(votes);
+  const left=cfg.at-Date.now();
+  $('lock').dataset.on=admin;
+  if(admin)$('ledger').replaceChildren(...order().map(i=>{
+    const c=cat(i),d=el('p',{},el('strong',{textContent:c.title}));
+    for(const n of c.noms)d.append(el('div',{textContent:n.name+': '+all.filter(v=>v.picks?.['c'+i]===n.id).length}));
+    if(!c.noms.length)d.append(el('div',{textContent:'Номинантов пока нет.'}));
+    return d;
+  }));
+  else $('ledger').replaceChildren();
+  let t='Проголосовало: '+all.length+'. ';
+  if(shown)t+='Проценты открыты!';
+  else if(left>0){const s=Math.ceil(left/1000);t+=`Проценты откроются через ${Math.floor(s/86400)} д ${Math.floor(s/3600)%24} ч ${Math.floor(s/60)%60} мин ${s%60} с`}
+  else t+='Проценты пока под землёй.';
+  if(ready)status(t);
+  const mine=votes[me]?.picks||{};
+  tab=Math.min(tab,order().length-1);
+  folders.forEach((f,i)=>{const k=order()[i];f.hidden=k===undefined;f.draggable=admin;if(k!==undefined)f.firstChild.textContent='📁 '+cat(k).title;f.setAttribute('aria-current',i===tab)});
+  $('grid').replaceChildren(...[order()[tab]].map(i=>{
+    const k='c'+i,c=cat(i),total=all.filter(v=>c.noms.some(n=>n.id===v.picks?.[k])).length;
+    const s=el('section',{},el('h2',{textContent:c.title}));
+    const picked=c.noms.some(n=>n.id===mine[k]),allowed=ready&&(!shown||admin),canPick=allowed&&(!picked||redo===k);
+    for(const n of c.noms){
+      const pct=total?Math.round(all.filter(v=>v.picks?.[k]===n.id).length*100/total):0;
+      const info=el('span',{className:'info'},el('span',{textContent:n.name+(shown?' · '+pct+'%':'')}));
+      if(shown){const f=el('i');f.style.width=pct+'%';info.append(el('div',{className:'bar'},f))}
+      const b=el('button',{className:mine[k]===n.id?'nom chosen':'nom',disabled:!canPick},n.img?el('img',{src:n.img,alt:''}):el('span',{className:'pic',textContent:'🪱'}),info);
+      b.setAttribute('aria-pressed',mine[k]===n.id);
+      b.onclick=()=>{redo=null;grow=k;write('votes/'+me,{picks:{...mine,[k]:n.id}}).catch(fail)};
+      s.append(b);
+      if(n.desc)s.append(el('p',{textContent:n.desc,style:'margin:0 8px 10px;overflow-wrap:anywhere'}));
+      if(n.pics?.length)s.append(el('p',{},el('button',{textContent:'🖼 Картинки ('+n.pics.length+'): '+n.name,onclick:()=>stage(c.title,n.name,{pics:n.pics},false,true)})));
+      if(track(n))s.append(el('p',{},el('button',{textContent:(playing(n)?'⏸ Пауза: ':'🎵 Музыка: ')+n.name,onclick:()=>playing(n)?clip.pause():song(n)})));
+      if(n.vid)s.append(el('p',{},el('button',{textContent:'▶ Видео: '+n.name,onclick:()=>stage(c.title,n.name,n)})));
+      if(grow===k&&mine[k]===n.id){grow=null;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(()=>b.animate([{transform:'scale(.6)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.9,.3,1.3)'}))}
+    }
+    if(admin)s.append(el('p',{},el('button',{textContent:'← Передвинуть',disabled:!ready||!tab,onclick:()=>move(tab,tab-1)}),' ',el('button',{textContent:'Передвинуть →',disabled:!ready||tab===order().length-1,onclick:()=>move(tab,tab+1)})));
+    if(admin&&!c.noms.length&&order().length>1)s.append(el('p',{},el('button',{textContent:'🗑 Удалить пустую номинацию',disabled:!ready,onclick:()=>setCfg({hidden:[...(cfg.hidden||[]),i]})})));
+    if(shown)s.append(el('button',{className:'main',textContent:'🎉 Показать победителей',onclick:ceremony}),' ');
+    if(picked&&allowed&&redo!==k)s.append(el('button',{className:'main',textContent:'Изменить выбор',onclick:()=>{redo=k;render()}}),' ');
+    if(shown&&!admin)s.append(el('p',{textContent:'Голосование окончено, выбор изменить нельзя.'}));
+    if(!c.noms.length)s.append(el('p',{textContent:admin?'Норка пустая. Добавь номинантов.':'Номинанты ещё не выползли.'}));
+    if(admin)s.append(el('button',{textContent:'Настроить номинацию',disabled:!ready,onclick:()=>edit(i)}));
+    return s;
+  }));
+}
+let assets=null,busy=0,wasOpen=null,queue=[],tab=0,redo=null,grow=null;
+const folders=Array.from({length:N},(_,i)=>el('button',{className:'folder',onclick:()=>go(i)},el('span')));
+$('folders').append(...folders);
+folders.forEach((f,i)=>{
+  f.ondragstart=e=>e.dataTransfer.setData('text/plain',i);
+  f.ondragover=e=>{if(admin)e.preventDefault()};
+  f.ondrop=e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain');if(from!=='')move(+from,i)};
+});
+function go(i){
+  const dir=Math.sign(i-tab);
+  clip.pause();const len=order().length;tab=(i+len)%len;redo=null;render();
+  if(dir&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('grid').firstChild.animate(
+    [{opacity:0,transform:`translateX(${dir*80}px) rotate(${dir*4}deg) scale(.94)`},{opacity:1,transform:'none'}],
+    {duration:450,easing:'cubic-bezier(.2,.9,.3,1.25)'});
+  pop();
+  const box=$('folders'),f=folders[tab];
+  box.scrollLeft+=f.getBoundingClientRect().left-box.getBoundingClientRect().left-(box.clientWidth-f.offsetWidth)/2;
+}
+$('prev').onclick=()=>go(tab-1);
+$('next').onclick=()=>go(tab+1);
+const mp3={};
+const track=n=>mp3[n.id]||n.mus;
+const shelf=new Promise((ok,no)=>{const r=indexedDB.open('nervous-mp3',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const act=async(mode,fn)=>{const d=await shelf;return new Promise((ok,no)=>{const t=d.transaction('a',mode),r=fn(t.objectStore('a'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
+shelf.then(d=>{d.transaction('a').objectStore('a').openCursor().onsuccess=e=>{const c=e.target.result;if(c){mp3[c.key]=URL.createObjectURL(c.value);c.continue()}else render()}}).catch(()=>{});
+const clip=new Audio();let resumeBg=false;
+const playing=n=>clip.getAttribute('src')===track(n)&&!clip.paused;
+function song(n){
+  if(!music.paused){resumeBg=true;music.pause()}
+  clip.src=track(n);clip.play().catch(()=>status('Музыка не запустилась. Нажми на кнопку ещё раз.'));
+}
+clip.onplay=()=>render();
+clip.onpause=()=>{
+  if(!clip.paused)return;
+  if(resumeBg){resumeBg=false;if($('stage').querySelector('video'))$('stage').dataset.resume=1;else music.play().catch(()=>{})}
+  render();
+};
+let offers={},mineOffer={};
+const blob=u=>typeof u==='string'&&window.SUPA&&u.startsWith(window.SUPA+'/storage/')?u:'';
+const photo=u=>typeof u==='string'&&u.startsWith('data:image/')?u:'';
+async function drop(id){
+  if(db)await db.doc('offers/'+id).delete();else{delete offers[id];render()}
+}
+async function accept(id,o,k){
+  if(!order().includes(k)){status('Эта номинация удалена. Сначала верни удалённые.');return}
+  const c=cat(k);
+  if(c.noms.length>=MAX){status('В этой номинации уже '+MAX+' номинантов.');return}
+  const n={id:uid(),name:String(o.name).slice(0,60),img:photo(o.img),desc:String(o.desc||'').slice(0,300)};
+  if(blob(o.vid))n.vid=o.vid;if(blob(o.mus))n.mus=o.mus;
+  try{await write('cats/c'+k,{...c,noms:[...c.noms,n]});await drop(id)}catch(e){fail()}
+}
+function inbox(){
+  const list=Object.entries(offers);
+  $('offers').replaceChildren(el('strong',{textContent:'Предложка: '+list.length}),...list.map(([id,o])=>{
+    const k=o.cat===14?14:13,d=el('div',{className:'row'});
+    if(photo(o.img))d.append(el('img',{src:o.img,alt:'',className:'pic'}));
+    d.append(el('span',{className:'info',textContent:String(o.name)+' → '+cat(k).title}),el('div',{textContent:String(o.desc||''),style:'width:100%'}));
+    if(blob(o.vid))d.append(el('video',{src:o.vid,controls:true,preload:'none',style:'width:100%'}));
+    if(blob(o.mus))d.append(el('audio',{src:o.mus,controls:true,preload:'none'}));
+    d.append(el('button',{textContent:'Принять',onclick:()=>accept(id,o,k)}),el('button',{textContent:'Отклонить',onclick:()=>drop(id).catch(fail)}));
+    return d;
+  }));
+}
+let inboxKey='';
+function syncInbox(){
+  const key=admin?JSON.stringify([offers,cat(13).title,cat(14).title]):'';
+  if(key===inboxKey)return;inboxKey=key;
+  if(admin)inbox();else $('offers').replaceChildren();
+}
+$('suggest').onclick=()=>{
+  if(!ready){status('Чтобы предложить кандидатуру, нужно войти (👤 сверху).');return}
+  $('oCat').replaceChildren(...[13,14].filter(k=>order().includes(k)).map(k=>el('option',{value:k,textContent:cat(k).title})));
+  if(!$('oCat').length){status('Номинации сообщества сейчас закрыты.');return}
+  $('oMedia').hidden=!assets;$('oMsg').textContent='';$('offer').showModal();
+};
+$('oClose').onclick=()=>$('offer').close();
+$('oSend').onclick=async()=>{
+  const name=$('oName').value.trim();
+  if(!name){$('oMsg').textContent='Напиши имя.';return}
+  $('oSend').disabled=true;$('oMsg').textContent='Отправляется…';
+  try{
+    const o={name,desc:$('oDesc').value.trim(),cat:+$('oCat').value,img:''};
+    if($('oImg').files[0])o.img=await shrink($('oImg').files[0]);
+    for(const[field,input]of[['vid','oVid'],['mus','oMus']]){
+      const f=$(input).files[0];
+      if(f&&assets)o[field]=(await assets.upload(f)).url;
+    }
+    if(db)await db.doc('offers/'+me).set(o);else{offers[me]=o;render()}
+    $('oMsg').textContent='Отправлено! Админ посмотрит. Повторная отправка заменит эту заявку.';
+  }catch(e){$('oMsg').textContent='Не отправилось. Проверь формат и размер файлов (видео и трек до 32 МБ).'}
+  $('oSend').disabled=false;
+};
+let rosterKey='';
+const same=n=>String(n.name).trim().toLowerCase().replace(/\s+/g,' ');
+function roster(){
+  const show=admin&&!$('roster').hidden,key=show?JSON.stringify([cats,cfg.order]):'';
+  if(key===rosterKey)return;rosterKey=key;
+  const people=new Map();
+  if(show)for(const i of order())for(const n of cat(i).noms){
+    const k=same(n);if(!people.has(k))people.set(k,{n,img:'',where:[]});
+    const p=people.get(k);p.img=p.img||n.img;p.where.push(cat(i).title);
+  }
+  $('roster').replaceChildren(...[...people].map(([k,p])=>{
+    const file=el('input',{type:'file',accept:'image/*',onchange:async e=>{
+      const f=e.target.files[0];if(!f)return;
+      try{
+        const img=await shrink(f);
+        for(const i of order()){
+          const c=cat(i);
+          if(c.noms.some(n=>same(n)===k))await write('cats/c'+i,{...c,noms:c.noms.map(n=>same(n)===k?{...n,img}:n)});
+        }
+        status('Фото обновлено: '+p.n.name);
+      }catch(x){status('Фото обновилось не везде. Попробуй ещё раз.')}
+    }});
+    return el('div',{className:'row'},
+      p.img?el('img',{src:p.img,alt:'',className:'pic'}):el('span',{className:'pic',textContent:'🪱'}),
+      el('span',{className:'info',textContent:p.n.name+' (номинаций: '+p.where.length+'): '+p.where.join(', ')}),
+      el('label',{textContent:'Новое фото везде: ',style:'width:100%'},file));
+  }));
+  if(show&&!people.size)$('roster').textContent='Номинантов пока нет.';
+}
+$('all').onclick=()=>{const box=$('roster');box.hidden=!box.hidden;$('all').setAttribute('aria-expanded',!box.hidden);roster()};
+$('restore').onclick=()=>{if(ready)setCfg({hidden:[]})};
+$('create').onclick=()=>{
+  if(!ready||!admin)return;
+  const added=cfg.added||[];
+  const k=Array.from({length:N-15},(_,i)=>i+15).find(i=>!added.includes(i));
+  if(k===undefined){status('Достигнут предел: больше номинаций создать нельзя.');return}
+  const next=[...added,k];
+  setCfg({added:next});cfg={...cfg,added:next};render();
+  go(order().indexOf(k));edit(k);
+};
+const toBlob=u=>{
+  const i=u.indexOf(','),mime=(u.slice(5,i).split(';')[0])||'application/octet-stream',bin=atob(u.slice(i+1)),a=new Uint8Array(bin.length);
+  for(let j=0;j<bin.length;j++)a[j]=bin.charCodeAt(j);
+  const ext={'video/mp4':'mp4','video/webm':'webm','audio/mpeg':'mp3','image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[mime]||'bin';
+  return new File([a],'m.'+ext,{type:mime});
+};
+const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+$('exp').onclick=async()=>{
+  if(!ready||!admin)return;
+  const used=new Set(),keep={};
+  for(const[k,c]of Object.entries(cats)){
+    keep[k]=c;
+    for(const n of c.noms||[])for(const u of[n.vid,n.mus,...(n.pics||[])])if(blob(u))used.add(u);
+  }
+  if(blob(cfg.music))used.add(cfg.music);
+  const parts=['{"v":1,"cats":',JSON.stringify(keep),',"cfg":',JSON.stringify({order:cfg.order,hidden:cfg.hidden,added:cfg.added,music:cfg.music}),',"media":{'];
+  try{
+    let j=0;
+    for(const u of used){
+      status('Собираю файл: '+(++j)+' из '+used.size);
+      const r=await fetch(u);if(!r.ok)throw new Error(u);
+      parts.push((j>1?',':'')+JSON.stringify(u)+':'+JSON.stringify(await toData(await r.blob())));
+    }
+  }catch(e){status('Не получилось скачать часть файлов. Попробуй ещё раз.');return}
+  parts.push('}}');
+  const file=new Blob(parts,{type:'application/json'}),name='nervoussystem-backup.json';
+  try{
+    const dl=await claude.use?.('downloads');
+    if(dl)await dl.save({filename:name,data:file});
+    else{const a=el('a',{href:URL.createObjectURL(file),download:name});document.body.append(a);a.click();a.remove()}
+    status('Резервная копия готова: '+Object.keys(keep).length+' номинаций, файлов: '+used.size+'.');
+  }catch(e){status('Файл не сохранён.')}
+};
+$('imp').onclick=()=>{if(ready&&admin)$('impFile').click()};
+$('impFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f||!ready||!admin)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(d.v!==1||!d.cats||typeof d.cats!=='object')throw new Error('format');
+    let text=JSON.stringify(d.cats),music=d.cfg?.music||'',j=0;
+    const urls=Object.keys(d.media||{});
+    if(urls.length&&!assets)throw new Error('assets');
+    for(const u of urls){
+      status('Загружаю файлы: '+(++j)+' из '+urls.length);
+      const up=await assets.upload(toBlob(d.media[u]));
+      text=text.split(JSON.stringify(u).slice(1,-1)).join(up.url);
+      if(music===u)music=up.url;
+    }
+    const imported=JSON.parse(text);
+    let count=0;
+    for(const[k,c]of Object.entries(imported)){
+      if(!/^c\d+$/.test(k)||typeof c.title!=='string'||!Array.isArray(c.noms))continue;
+      await write('cats/'+k,c);count++;
+    }
+    const x=d.cfg||{};
+    await setCfg({order:x.order,hidden:x.hidden,added:x.added,music});
+    status('Импорт завершён: номинаций '+count+', файлов '+urls.length+'.');
+  }catch(err){status(err.message==='assets'?'В файле есть видео или музыка, а загрузка файлов здесь недоступна.':'Импорт не удался. Нужен файл, который скачан кнопкой «Экспорт».')}
+};
+let codes={},codesKey='';
+function syncCodes(){
+  const key=admin?JSON.stringify([codes,order().map(k=>cat(k).title)]):'';
+  if(key===codesKey)return;codesKey=key;
+  const sel=$('cdCat'),prev=sel.value;
+  sel.replaceChildren(...order().map(k=>el('option',{value:k,textContent:cat(k).title})));
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  $('cdList').replaceChildren(...Object.entries(codes).map(([id,c])=>el('div',{className:'row'},
+    el('span',{className:'info',textContent:id+' → '+cat(+c.cat).title+(c.used?' (использован: '+(c.by||'')+')':'')}),
+    el('button',{textContent:'Удалить',onclick:()=>db.doc('codes/'+id).delete().catch(fail)}))));
+}
+$('cdGen').onclick=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('cdCode').value=Array.from({length:8},()=>a[Math.floor(Math.random()*a.length)]).join('')};
+$('cdAdd').onclick=async()=>{
+  const code=$('cdCode').value.trim(),k=+$('cdCat').value;
+  if(!/^[A-Za-z0-9_-]{4,32}$/.test(code)){status('Код: от 4 до 32 символов, латиница, цифры, _ и -.');return}
+  if(!db||!ready){status('Коды работают только на сайте со входом.');return}
+  if(codes[code]){status('Такой код уже есть.');return}
+  try{
+    if(!cats['c'+k])await write('cats/c'+k,cat(k));
+    await db.doc('codes/'+code).set({cat:k,used:false});
+    $('cdCode').value='';status('Код добавлен: '+code);
+  }catch(e){fail()}
+};
+const ago=t=>{const m=Math.floor((Date.now()-Date.parse(t))/60000);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.floor(m/60)+' ч назад':Math.floor(m/1440)+' дн назад'};
+function sure(label,fn){
+  let armed=false;
+  const b=el('button',{textContent:label,onclick:async()=>{
+    if(!armed){armed=true;b.textContent='Точно? Голоса будут удалены';setTimeout(()=>{armed=false;b.textContent=label},4000);return}
+    b.disabled=true;await fn();
+  }});
+  return b;
+}
+async function loadAcc(){
+  const box=$('accPanel'),sb=window.SB;
+  if(!sb){box.textContent='Работает только на сайте со входом.';return}
+  box.textContent='Загружаю…';
+  const[a,b]=await Promise.all([sb.from('signups').select('*').order('created_at',{ascending:false}).limit(500),sb.from('bans').select('*').order('created_at',{ascending:false})]);
+  if(a.error||b.error){box.textContent='Нет доступа или не выполнен новый setup.sql.';return}
+  const rows=a.data,now=Date.now(),byIp={};
+  rows.forEach(r=>{byIp[r.ip]=(byIp[r.ip]||0)+1});
+  const banIp=new Set(b.data.filter(x=>x.kind==='ip').map(x=>x.value)),banUser=new Set(b.data.filter(x=>x.kind==='user').map(x=>x.value));
+  const done=async(p,msg)=>{const r=await p;status(r.error?'Не получилось: '+r.error.message:msg);loadAcc()};
+  const ban=(kind,value)=>done(sb.rpc('admin_ban',{p_kind:kind,p_value:String(value),p_note:''}),'Бан выдан, голоса удалены.');
+  const picks=uid=>{
+    const v=votes[uid]?.picks||{};
+    const out=order().filter(i=>v['c'+i]&&cat(i).noms.some(n=>n.id===v['c'+i])).map(i=>cat(i).title+': '+cat(i).noms.find(n=>n.id===v['c'+i]).name);
+    return out.length?out.join('; '):'ещё не голосовал';
+  };
+  const common=list=>{
+    let same=0,total=0;
+    for(const i of order()){
+      const ids=list.map(r=>votes[r.uid]?.picks?.['c'+i]).filter(Boolean);
+      if(ids.length>1){total++;if(ids.every(x=>x===ids[0]))same++}
+    }
+    return total?'Одинаковый выбор в '+same+' из '+total+' номинаций, где голосовали 2 и больше аккаунтов.':'';
+  };
+  const groups={};
+  rows.forEach(r=>{if(r.ip&&byIp[r.ip]>1)(groups[r.ip]=groups[r.ip]||[]).push(r)});
+  const shared=Object.entries(groups).sort((x,y)=>y[1].length-x[1].length).map(([ip,list])=>el('div',{style:'width:100%;border-top:2px dashed var(--clay);padding:8px 0'},
+    el('strong',{textContent:'IP '+ip+': аккаунтов '+list.length+(banIp.has(ip)?' · ЗАБАНЕН':'')}),
+    el('div',{textContent:common(list),style:'color:var(--worm)'}),
+    ...list.map(r=>el('div',{textContent:(r.nick||'без ника')+' → '+picks(r.uid)}))));
+  box.replaceChildren(
+    el('p',{},el('strong',{textContent:'Регистраций: за час '+rows.filter(r=>now-Date.parse(r.created_at)<3.6e6).length+', за сутки '+rows.filter(r=>now-Date.parse(r.created_at)<8.64e7).length+', всего '+rows.length}),' ',el('button',{textContent:'Обновить',onclick:loadAcc})),
+    el('p',{},el('strong',{textContent:'Баны: '+b.data.length})),
+    ...b.data.map(x=>el('div',{className:'row'},el('span',{className:'info',textContent:(x.kind==='ip'?'IP ':'Аккаунт ')+x.value}),el('button',{textContent:'Снять',onclick:()=>done(sb.from('bans').delete().eq('id',x.id),'Бан снят.')}))),
+    el('p',{},el('strong',{textContent:'Аккаунты с одного IP и их голоса: '+shared.length})),
+    ...(shared.length?shared:[el('p',{textContent:'Пока нет аккаунтов с общим IP.'})]),
+    el('p',{},el('strong',{textContent:'Все аккаунты (новые сверху)'})),
+    ...rows.map(r=>{
+      const n=byIp[r.ip]||0,flag=n>=3?' ⚠':'';
+      return el('div',{className:'row'},
+        el('span',{className:'info',textContent:(r.nick||'без ника')+' · стример: '+(r.streamer||'не указан')+' · '+ago(r.created_at)+' · IP '+(r.ip||'?')+' (аккаунтов с него: '+n+')'+flag+(banUser.has(r.uid)||banIp.has(r.ip)||banIp.has(r.last_ip)?' · ЗАБАНЕН':'')}),
+        sure('Бан аккаунта',()=>ban('user',r.uid)),
+        r.ip?sure('Бан IP',()=>ban('ip',r.ip)):'');
+    }));
+}
+$('accBtn').onclick=()=>{const box=$('accPanel');box.hidden=!box.hidden;$('accBtn').setAttribute('aria-expanded',!box.hidden);if(!box.hidden)loadAcc()};
+let popped=false;
+let slides=0;
+async function wide(f){
+  const b=await createImageBitmap(f),k=Math.min(1,1280/Math.max(b.width,b.height));
+  const c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});
+  c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));
+  return new File([out],'slide.jpg',{type:'image/jpeg'});
+}
+function stage(title,head,n,party,gallery){
+  clearInterval(slides);
+  clip.pause();
+  $('stTitle').textContent=title;
+  const box=$('stBody');box.replaceChildren(el('h3',{textContent:head}));
+  let v=null;
+  if(n.vid){const resume=!music.paused;music.pause();if(resume)$('stage').dataset.resume=1}
+  const show=party||gallery?(n.pics||[]):[];
+  if(show.length){
+    let j=0;const img=el('img',{src:show[0],alt:''});box.append(img);
+    const fade=()=>img.animate([{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:700});
+    fade();
+    if(show.length>1)slides=setInterval(()=>{j=(j+1)%show.length;img.src=show[j];fade()},3000);
+  }
+  if(n.vid){v=el('video',{src:n.vid,controls:true,playsInline:true});box.append(v)}
+  else if(n.img&&!show.length)box.append(el('img',{src:n.img,alt:''}));
+  $('stNext').hidden=!(party&&queue.length);
+  if(!$('stage').open)$('stage').showModal();
+  if(party&&!v&&track(n))song(n);
+  if(v)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+  if(party&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    for(let j=0;j<45;j++){
+      const x=el('span',{className:'fx',textContent:['🪱','✨','🎉','🍄','🏆'][j%5]});
+      x.style.left=Math.random()*100+'%';$('stage').append(x);
+      x.animate([{transform:'none'},{transform:`translate(${Math.random()*160-80}px,110vh) rotate(${Math.random()*720}deg)`}],
+        {duration:2000+Math.random()*2000,delay:Math.random()*800,fill:'backwards'}).onfinish=()=>x.remove();
+    }
+    box.firstChild.animate([{transform:'scale(0) rotate(-20deg)'},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,.9,.3,1.6)'});
+  }
+}
+function ceremony(){
+  const all=Object.values(votes);
+  queue=[];
+  for(const i of order()){
+    const c=cat(i),score=c.noms.map(n=>all.filter(v=>v.picks?.['c'+i]===n.id).length),max=Math.max(0,...score);
+    if(!max)continue;
+    const win=c.noms.filter((n,j)=>score[j]===max);
+    queue.push([c.title,'🏆 '+win.map(n=>n.name).join(' и '),win.find(n=>n.vid)||win.find(n=>track(n))||win.find(n=>n.pics?.length)||win[0]]);
+  }
+  nextWinner();
+}
+function nextWinner(){const w=queue.shift();if(w)stage(...w,true)}
+$('stNext').onclick=nextWinner;
+$('stClose').onclick=()=>$('stage').close();
+$('stage').onclose=()=>{if(!$('stage').open){clearInterval(slides);clip.pause();queue=[];$('stBody').replaceChildren();if($('stage').dataset.resume){delete $('stage').dataset.resume;music.play().catch(()=>{})}}};
+const order=()=>{const o=cfg.order||[],gone=cfg.hidden||[],added=cfg.added||[];return o.concat(Array.from({length:N},(_,i)=>i).filter(i=>!o.includes(i))).filter(i=>(i<15||added.includes(i))&&!gone.includes(i))};
+function pop(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  $('grid').querySelectorAll('h2,.nom,section>p').forEach((x,j)=>x.animate(
+    [{opacity:0,transform:'translateY(28px) scale(.85)'},{opacity:1,transform:'none'}],
+    {duration:450,delay:j*90,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1.3)'}));
+}
+function move(from,to){
+  if(!admin||!ready||from===to||to<0||to>=order().length)return;
+  const o=[...order()];o.splice(to,0,o.splice(from,1)[0]);
+  tab=to;redo=null;setCfg({order:o});render();
+}
+let saved='',chain=Promise.resolve();
+const pack=()=>({title:$('title').value.trim()||'Номинация '+(cur+1),noms:draft.noms.filter(n=>n.name.trim()||n.img||n.vid||n.mus)});
+function keep(){
+  const data=structuredClone(pack()),path='cats/c'+cur,json=JSON.stringify(data);
+  if(json===saved)return chain;
+  saved=json;
+  chain=chain.catch(()=>{}).then(()=>write(path,data)).catch(e=>{saved='';$('err').textContent='Не сохранилось. Попробуй ещё раз или возьми картинки поменьше.';status('Последнее изменение не сохранилось. Открой номинацию и повтори.');throw e});
+  chain.catch(()=>{});
+  return chain;
+}
+function edit(i){
+  cur=i;draft=structuredClone(cat(i));
+  if(!draft.noms.length)draft.noms.push({id:uid(),name:'',img:''});
+  $('title').value=draft.title;$('err').textContent='';saved=JSON.stringify(pack());rows();$('dlg').showModal();
+}
+function rows(){
+  keep();
+  $('add').disabled=draft.noms.length>=MAX;
+  $('rows').replaceChildren(...draft.noms.map((n,j)=>{
+    const pic=n.img?el('img',{src:n.img,alt:'',className:'pic'}):el('span',{className:'pic',textContent:'🪱'});
+    const name=el('input',{type:'text',value:n.name,maxLength:60,placeholder:'Имя номинанта',oninput:e=>n.name=e.target.value});
+    const del=el('button',{textContent:'Удалить',onclick:()=>{draft.noms.splice(j,1);rows()}});
+    const file=el('input',{type:'file',accept:'image/*',onchange:async e=>{
+      try{n.img=await shrink(e.target.files[0]);rows()}catch(x){$('err').textContent='Эта картинка не открылась. Выбери JPG или PNG.'}}});
+    const vid=el('input',{type:'file',accept:'video/mp4,video/webm',onchange:async e=>{
+      const f=e.target.files[0];if(!f)return;
+      busy++;$('save').disabled=true;$('err').textContent='Видео загружается…';
+      try{n.vid=(await assets.upload(f)).url;$('err').textContent=''}
+      catch(x){$('err').textContent='Видео не загрузилось. Нужен MP4 или WebM до 32 МБ.'}
+      if(!--busy){$('save').disabled=false;rows()}}});
+    const media=assets?[el('small',{textContent:n.vid?'Видео добавлено. Заменить:':'Видео (MP4 или WebM, до 32 МБ):'}),vid]:[el('small',{textContent:'Загрузка видео здесь недоступна.'})];
+    if(n.vid)media.push(el('button',{textContent:'Убрать видео',onclick:()=>{delete n.vid;rows()}}));
+    if(assets){
+      media.push(el('small',{textContent:(n.mus?'Музыка добавлена. Заменить':'Музыка')+' (MP3, до 32 МБ):'}),el('input',{type:'file',accept:'audio/*',onchange:async e=>{
+        const f=e.target.files[0];if(!f)return;
+        busy++;$('save').disabled=true;$('err').textContent='Музыка загружается…';
+        try{n.mus=(await assets.upload(f)).url;$('err').textContent=''}
+        catch(x){$('err').textContent='Музыка не загрузилась. Нужен MP3 до 32 МБ.'}
+        if(!--busy){$('save').disabled=false;rows()}}}));
+    }
+    if(n.mus)media.push(el('button',{textContent:'Убрать музыку',onclick:()=>{delete n.mus;rows()}}));
+    media.push(el('small',{textContent:(mp3[n.id]?'MP3 добавлен. Заменить':'MP3')+' (только на этом устройстве):'}),el('input',{type:'file',accept:'.mp3,audio/mpeg',onchange:async e=>{
+      const f=e.target.files[0];if(!f)return;
+      mp3[n.id]=URL.createObjectURL(f);rows();render();
+      try{await act('readwrite',o=>o.put(f,n.id))}catch(x){$('err').textContent='MP3 играет, но браузер не смог его сохранить: после перезагрузки выбери файл снова.'}}}));
+    if(mp3[n.id])media.push(el('button',{textContent:'Убрать MP3',onclick:()=>{clip.pause();delete mp3[n.id];act('readwrite',o=>o.delete(n.id)).catch(()=>{});rows();render()}}));
+    if(assets){
+      const count=(n.pics||[]).length;
+      media.push(el('small',{textContent:'Картинки для слайдшоу ('+count+' из 10):'}),el('input',{type:'file',accept:'image/*',multiple:true,disabled:count>=10,onchange:async e=>{
+        const files=[...e.target.files].slice(0,10-count);if(!files.length)return;
+        busy++;$('save').disabled=true;$('err').textContent='Картинки загружаются…';
+        try{for(const f of files){const url=(await assets.upload(await wide(f))).url;n.pics=[...(n.pics||[]),url]}$('err').textContent=''}
+        catch(x){$('err').textContent='Не все картинки загрузились. Выбери JPG или PNG.'}
+        if(!--busy)$('save').disabled=false;rows()}}));
+      if(count)media.push(el('button',{textContent:'Убрать картинки слайдшоу',onclick:()=>{delete n.pics;rows()}}));
+    }
+    return el('div',{className:'row'},pic,name,del,el('small',{textContent:'Фото:'}),file,...media);
+  }));
+}
+async function shrink(f){
+  const b=await createImageBitmap(f),s=Math.min(b.width,b.height);
+  const c=el('canvas',{width:360,height:360});
+  c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,360,360);
+  return c.toDataURL('image/jpeg',.7);
+}
+$('add').onclick=()=>{draft.noms.push({id:uid(),name:'',img:''});rows()};
+$('cancel').onclick=()=>$('dlg').close();
+$('save').onclick=async()=>{try{await keep();$('dlg').close()}catch(e){}};
+$('dlg').addEventListener('change',e=>{if(e.target.type==='text')keep()});
+$('dlg').addEventListener('close',()=>keep());
+function login(){
+  if($('code').value!=='131700767'){$('gateErr').textContent='Неверный код.';return}
+  if(!can){$('gateErr').textContent='Код верный, но у твоего аккаунта нет права редактировать эту страницу.';return}
+  admin=true;$('gate').close();render();
+}
+$('lock').onclick=()=>{if(admin){admin=false;render();return}$('code').value='';$('gateErr').textContent='';$('gate').showModal()};
+$('enter').onclick=login;
+$('code').onkeydown=e=>{if(e.key==='Enter')login()};
+$('back').onclick=()=>$('gate').close();
+$('book').onclick=()=>{const box=$('ledger');box.hidden=!box.hidden;$('book').setAttribute('aria-expanded',!box.hidden)};
+$('exit').onclick=()=>{admin=false;render()};
+$('rename').onclick=()=>{if(ready)edit(order()[tab])};
+const music=new Audio();music.loop=true;
+let local='';
+function tune(){
+  const src=local||cfg.music||'';
+  $('note').hidden=!src;
+  if((music.getAttribute('src')||'')!==src){
+    const was=!music.paused;music.pause();
+    if(src){music.src=src;if(was)music.play().catch(()=>{})}else music.removeAttribute('src');
+  }
+  $('note').textContent=music.paused?'🎵':'⏸';
+}
+music.onplay=music.onpause=()=>tune();
+$('note').onclick=()=>{music.paused?music.play().catch(()=>status('Музыка не запустилась.')):music.pause()};
+const setCfg=c=>write('config/main',{...cfg,...c}).catch(fail);
+$('mAll').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!assets){$('mMsg').textContent='Общая загрузка здесь недоступна.';return}
+  $('mMsg').textContent='Загружается…';
+  try{const{url}=await assets.upload(f);await setCfg({music:url});$('mMsg').textContent='Готово. Нажми 🎵 слева сверху.'}
+  catch(x){$('mMsg').textContent='Не загрузилось. Нужен MP3 до 32 МБ.'}
+};
+$('mMine').onchange=e=>{const f=e.target.files[0];if(f){local=URL.createObjectURL(f);tune();$('mMsg').textContent='Нажми 🎵 слева сверху.'}};
+$('mOff').onclick=()=>{local='';music.pause();setCfg({music:''});tune()};
+$('show').onclick=()=>setCfg({show:true,at:0});
+$('hide').onclick=()=>setCfg({show:false,at:0});
+$('timer').onclick=()=>{const at=new Date($('when').value).getTime();
+  if(!(at>Date.now())){status('Выбери время в будущем.');return}setCfg({show:false,at})};
+setInterval(()=>{if(cfg.at&&!cfg.show&&Date.now()-cfg.at<1500)render()},1000);
+(async()=>{
+  render();
+  const use=n=>window.claude?.use?window.claude.use(n):null;
+  const d=await use('db'),u=await use('user');
+  assets=await use('assets');
+  const id=u?await u.id():null;
+  if(d&&id){
+    db=d;me=id;can=await u.canEdit();
+    const err=()=>status('Связь с норой пропала. Обнови страницу.');
+    if(can)db.collection('offers').onSnapshot(s=>{offers=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));render()},err);
+    if(can)db.collection('codes').onSnapshot(s=>{codes=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));render()},err);
+    let got=0;const seen={};
+    const done=k=>{if(!seen[k]){seen[k]=1;got++}ready=got===3;render()};
+    const map=s=>Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+    db.collection('cats').onSnapshot(s=>{cats=map(s);done('a')},err);
+    db.collection('votes').onSnapshot(s=>{votes=map(s);done('b')},err);
+    db.collection('config').onSnapshot(s=>{cfg=map(s).main||{show:false,at:0};done('c')},err);
+  }else if(window.claude?.use){
+    can=false;status('Нажми 👤 сверху, чтобы войти или зарегистрироваться.');
+  }else{
+    try{const x=JSON.parse(localStorage.getItem(KEY));if(x)({cats,votes,cfg}=x)}catch(e){}
+    ready=true;render();
+  }
+})();
+</script>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+<script>
+(()=>{
+  const c=document.getElementById('bg'),g=c.getContext('2d'),R=Math.random;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight};
+  addEventListener('resize',size);size();
+  const worms=Array.from({length:14},()=>({x:R()*c.width,y:R()*c.height,a:R()*7,turn:0,v:.4+R()*.7,w:7+R()*7,p:R()*7,color:['#e8868c','#c9656f','#d99a7b'][R()*3|0],tail:[]}));
+  function step(){
+    g.clearRect(0,0,c.width,c.height);g.globalAlpha=.55;
+    for(const m of worms){
+      m.turn=Math.max(-.04,Math.min(.04,m.turn+(R()-.5)*.012));
+      m.p+=.12;m.a+=m.turn+Math.sin(m.p)*.07;
+      m.x+=Math.cos(m.a)*m.v;m.y+=Math.sin(m.a)*m.v;
+      if(m.x<-80||m.x>c.width+80||m.y<-80||m.y>c.height+80){m.a=Math.atan2(c.height/2-m.y,c.width/2-m.x)}
+      m.tail.unshift([m.x,m.y]);m.tail.length=Math.min(m.tail.length,70);
+      g.fillStyle=m.color;
+      for(let i=m.tail.length-1;i>=0;i-=4){g.beginPath();g.arc(...m.tail[i],m.w*(1-i/160),0,7);g.fill()}
+      g.fillStyle='#160c07';g.beginPath();g.arc(m.x+Math.cos(m.a)*3,m.y+Math.sin(m.a)*3,2,0,7);g.fill();
+    }
+  }
+  if(still){for(let i=0;i<80;i++)step()}
+  else{const loop=()=>{step();requestAnimationFrame(loop)};loop()}
+})();
+</script>
+</body>
+</html>
