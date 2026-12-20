@@ -258,6 +258,7 @@ if(SUPABASE_URL&&SUPABASE_KEY){
     }
     paint();
     if(s&&me.nick){const st=g('status');st.dataset.nick=me.nick}
+    else if(!s){signup=true;view();g('auth').showModal()} // гость — сразу просим зарегистрироваться
   });
   g('acct').onclick=()=>{view();g('auth').showModal()};
   g('auClose').onclick=()=>g('auth').close();
